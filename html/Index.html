@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTech Foundation LMS</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/images/logo New.png" alt="PrimeTech Foundation Logo">
+                    <span>PrimeTech</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="#dashboard" class="active"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="#courses"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+                    <li><a href="#sessions"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
+                    <li><a href="#submissions"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+                    <li><a href="#community"><i class="fas fa-users"></i> <span>Community</span></a></li>
+                    <li><a href="#profile"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+                    <li><a href="#"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+    <div class="header-left">
+        <button class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h1>Dashboard</h1>
+    </div>
+    <div class="header-right">
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="user-profile">
+            <div class="user-avatar">
+                <i class="fas fa-user"> </i> 
+            </div>
+            <span class="user-name">Ian Githinji </span>
+        </div>
+    </div>
+</header>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section-content active">
+    <div class="welcome-banner">
+        <h2>PrimeTech Foundation Learning Management Portal</h2>
+        <p>Empowering underprivileged youth with digital skills for self-employment and economic empowerment.</p>
+    </div>
+
+    <div class="content-grid">
+        <div class="content-col">
+            <!-- Stats Grid on the left -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Enrolled Courses</h3>
+                        <p>4</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Completed Modules</h3>
+                        <p>2/16</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Average Progress</h3>
+                        <p>25%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Leaderboard Rank</h3>
+                        <p>#12</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Learning Progress section -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">My Learning Progress</h2>
+                </div>
+                <div class="section-body">
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Data Science</span>
+                            <span>0%</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="progress-bar" style="flex:1;">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <a href="#courses" class="btn-continue" style="margin-left:8px;">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Graphic Design</span>
+                            <span>0%</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="progress-bar" style="flex:1;">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <a href="#courses" class="btn-continue" style="margin-left:8px;">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Computer Packages</span>
+                            <span>0%</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="progress-bar" style="flex:1;">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <a href="#courses" class="btn-continue" style="margin-left:8px;">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Web Development</span>
+                            <span>0%</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="progress-bar" style="flex:1;">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <a href="#courses" class="btn-continue" style="margin-left:8px;">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-col">
+            <!-- Upcoming Classes  -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Upcoming Classes</h2>
+                </div>
+                <div class="section-body">
+                    <div class="empty-state">
+                        <i class="fas fa-calendar"></i>
+                        <p>No Upcoming Classes!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Leaderboard</h2>
+                </div>
+                <div class="section-body">
+                    <div class="leaderboard-list">
+                        <div class="leaderboard-item">
+                            <div class="rank">1</div>
+                            <div class="user-info">
+                                <span>Sarah </span>
+                            </div>
+                            <div class="points">1,250 pts</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="rank">2</div>
+                            <div class="user-info">
+                                <span>Michael Kimani</span>
+                            </div>
+                            <div class="points">1,180 pts</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="rank">3</div>
+                            <div class="user-info">
+                                <span>Grace Atieno</span>
+                            </div>
+                            <div class="points">1,050 pts</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="rank">12</div>
+                            <div class="user-info">
+                                <span>You</span>
+                            </div>
+                            <div class="points">780 pts</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+            </div>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
