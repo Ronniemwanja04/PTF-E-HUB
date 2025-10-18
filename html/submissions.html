@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTech LMS - Submissions</title>
+    <link rel="icon" type="image/png" href="/images/logo New.png">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/submissions.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/images/logo New.png" alt="PrimeTech Foundation Logo">
+                    <span>PrimeTech LMS</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="/html/Index.html#dashboard"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="/html/courses.html"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+                    <li><a href="/html/Class-session.html"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
+                    <li><a class="active" href="/html/submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+                    <li><a href="/html/community.html"><i class="fas fa-users"></i> <span>Community</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <h1>Submissions</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input id="globalSearch" type="text" placeholder="Search submissions...">
+                        <button id="globalSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                        <span class="user-name">Student</span>
+                        <i class="fas fa-caret-down"></i>
+                        <div class="user-dropdown">
+                            <a href="#profile"><i class="fas fa-user-circle"></i> Profile</a>
+                            <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Your Previous Submissions</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="filters">
+                            <div class="filter-row">
+                                <div class="filter-group">
+                                    <label for="searchInput">Search</label>
+                                    <input id="searchInput" type="text" placeholder="Search by title, course, or instructor">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="typeSelect">Type</label>
+                                    <select id="typeSelect">
+                                        <option value="all">All types</option>
+                                        <option value="Assignment">Assignment</option>
+                                        <option value="Quiz">Quiz</option>
+                                        <option value="Activity">Activity</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="courseSelect">Course</label>
+                                    <select id="courseSelect">
+                                        <option value="all">All courses</option>
+                                        <option value="Data Science Foundations">Data Science Foundations</option>
+                                        <option value="Web Development Essentials">Web Development Essentials</option>
+                                        <option value="Graphic Design Basics">Graphic Design Basics</option>
+                                        <option value="Cybersecurity Fundamentals">Cybersecurity Fundamentals</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="statusSelect">Status</label>
+                                    <select id="statusSelect">
+                                        <option value="all">All statuses</option>
+                                        <option value="Graded">Graded</option>
+                                        <option value="Submitted">Submitted</option>
+                                        <option value="Returned">Returned</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul id="submissionList" class="submission-list">
+                            <li class="submission-item" data-type="Assignment" data-course="Data Science Foundations" data-status="Graded">
+                                <div class="left">
+                                    <div class="mark"><i class="fa-solid fa-graduation-cap"></i></div>
+                                </div>
+                                <div class="main">
+                                    <div class="top">
+                                        <h3 class="title">Exploratory Data Analysis Report</h3>
+                                        <span class="badge graded">Graded</span>
+                                    </div>
+                                    <div class="meta">
+                                        <span class="meta-item"><i class="fa-solid fa-book"></i> Course: Data Science Foundations</span>
+                                        <span class="meta-item"><i class="fa-solid fa-tag"></i> Type: Assignment</span>
+                                        <span class="meta-item"><i class="fa-regular fa-calendar"></i> Submitted: 2025-08-02</span>
+                                        <span class="meta-item"><i class="fa-solid fa-percent"></i> Score: 88%</span>
+                                    </div>
+                                    <p class="feedback"><strong>Instructor feedback:</strong> Great insights. Consider adding variance analysis to strengthen your conclusions.</p>
+                                    <div class="actions">
+                                        <button class="btn-view" data-target="fb1">View feedback</button>
+                                    </div>
+                                    <div id="fb1" class="feedback-detail" hidden>
+                                        Your EDA covered central tendency well. Next time add visual correlation analysis and discuss outliers handling.
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="submission-item" data-type="Quiz" data-course="Web Development Essentials" data-status="Returned">
+                                <div class="left"><div class="mark"><i class="fa-solid fa-graduation-cap"></i></div></div>
+                                <div class="main">
+                                    <div class="top"><h3 class="title">HTML & CSS Basics Quiz</h3><span class="badge returned">Returned</span></div>
+                                    <div class="meta">
+                                        <span class="meta-item"><i class="fa-solid fa-book"></i> Course: Web Development Essentials</span>
+                                        <span class="meta-item"><i class="fa-solid fa-tag"></i> Type: Quiz</span>
+                                        <span class="meta-item"><i class="fa-regular fa-calendar"></i> Submitted: 2025-08-10</span>
+                                        <span class="meta-item"><i class="fa-solid fa-percent"></i> Score: 76%</span>
+                                    </div>
+                                    <p class="feedback"><strong>Instructor feedback:</strong> Review semantic HTML and CSS specificity.</p>
+                                    <div class="actions"><button class="btn-view" data-target="fb2">View feedback</button></div>
+                                    <div id="fb2" class="feedback-detail" hidden>
+                                        Semantic tags improve accessibility. For specificity, prefer class selectors over inline styles.
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="submission-item" data-type="Activity" data-course="Graphic Design Basics" data-status="Submitted">
+                                <div class="left"><div class="mark"><i class="fa-solid fa-graduation-cap"></i></div></div>
+                                <div class="main">
+                                    <div class="top"><h3 class="title">Logo Redesign Activity</h3><span class="badge submitted">Submitted</span></div>
+                                    <div class="meta">
+                                        <span class="meta-item"><i class="fa-solid fa-book"></i> Course: Graphic Design Basics</span>
+                                        <span class="meta-item"><i class="fa-solid fa-tag"></i> Type: Activity</span>
+                                        <span class="meta-item"><i class="fa-regular fa-calendar"></i> Submitted: 2025-09-01</span>
+                                        <span class="meta-item"><i class="fa-solid fa-percent"></i> Score: Pending</span>
+                                    </div>
+                                    <p class="feedback"><strong>Instructor feedback:</strong> Pending review.</p>
+                                    <div class="actions"><button class="btn-view" data-target="fb3">View details</button></div>
+                                    <div id="fb3" class="feedback-detail" hidden>
+                                        Your submission is queued for review. Typical turnaround is 2–3 days.
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="submission-item" data-type="Assignment" data-course="Cybersecurity Fundamentals" data-status="Graded">
+                                <div class="left"><div class="mark"><i class="fa-solid fa-graduation-cap"></i></div></div>
+                                <div class="main">
+                                    <div class="top"><h3 class="title">Networking announcement</h3><span class="badge graded">Graded</span></div>
+                                    <div class="meta">
+                                        <span class="meta-item"><i class="fa-solid fa-book"></i> Course: Cybersecurity Fundamentals</span>
+                                        <span class="meta-item"><i class="fa-solid fa-tag"></i> Type: Assignment</span>
+                                        <span class="meta-item"><i class="fa-regular fa-calendar"></i> Submitted: 2025-07-21</span>
+                                        <span class="meta-item"><i class="fa-solid fa-percent"></i> Score: 92%</span>
+                                    </div>
+                                    <p class="feedback"><strong>Instructor feedback:</strong> Excellent risk categorization and mitigation plan.</p>
+                                    <div class="actions"><button class="btn-view" data-target="fb4">View feedback</button></div>
+                                    <div id="fb4" class="feedback-detail" hidden>
+                                        Strong structure. Next, include references to CVE entries for threats cited.
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <p>&copy; 2025 PrimeTech Foundation. All rights reserved.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar toggle
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            menuToggle.addEventListener('click', function() { sidebar.classList.toggle('active'); });
+
+            // Filters
+            const list = document.getElementById('submissionList');
+            const searchInput = document.getElementById('searchInput');
+            const globalSearch = document.getElementById('globalSearch');
+            const globalSearchBtn = document.getElementById('globalSearchBtn');
+            const typeSelect = document.getElementById('typeSelect');
+            const courseSelect = document.getElementById('courseSelect');
+            const statusSelect = document.getElementById('statusSelect');
+
+            function applyFilters() {
+                const q = (searchInput.value || globalSearch.value || '').toLowerCase().trim();
+                const t = typeSelect.value;
+                const c = courseSelect.value;
+                const s = statusSelect.value;
+
+                Array.from(list.children).forEach(function(item){
+                    const title = item.querySelector('.title').textContent.toLowerCase();
+                    const metaText = item.querySelector('.meta').textContent.toLowerCase();
+                    const type = item.getAttribute('data-type');
+                    const course = item.getAttribute('data-course');
+                    const status = item.getAttribute('data-status');
+
+                    const matchesText = !q || title.includes(q) || metaText.includes(q);
+                    const matchesType = t === 'all' || t === type;
+                    const matchesCourse = c === 'all' || c === course;
+                    const matchesStatus = s === 'all' || s === status;
+
+                    item.style.display = (matchesText && matchesType && matchesCourse && matchesStatus) ? '' : 'none';
+                });
+            }
+
+            [searchInput, typeSelect, courseSelect, statusSelect].forEach(function(el){
+                el.addEventListener('input', applyFilters);
+                el.addEventListener('change', applyFilters);
+            });
+            globalSearch.addEventListener('input', function(){ searchInput.value = this.value; applyFilters(); });
+            globalSearchBtn.addEventListener('click', function(){ applyFilters(); });
+
+            // Toggle feedback detail
+            document.querySelectorAll('.btn-view').forEach(function(btn){
+                btn.addEventListener('click', function(){
+                    const target = document.getElementById(this.getAttribute('data-target'));
+                    const isHidden = target.hasAttribute('hidden');
+                    document.querySelectorAll('.feedback-detail').forEach(function(el){ el.setAttribute('hidden',''); });
+                    if (isHidden) target.removeAttribute('hidden');
+                });
+            });
+
+            applyFilters();
+        });
+    </script>
+</body>
+
+</html>
+
+

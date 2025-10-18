@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/images/logo New.png">
+    <title>PrimeTech Foundation LMS</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="content.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+
+<body class="course-page">
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/images/logo New.png" alt="PrimeTech Foundation Logo">
+                    <span>PrimeTech LMS</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="/html/Index.html" class="active"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="/html/courses.html"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+                    <li><a href="/html/Class-session.html"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
+                    <li><a href="/html/submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+                    <li><a href="/html/community.html"><i class="fas fa-users"></i> <span>Community</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+                    <h1>Course</h1>
+                </div>
+                <div class="header-right"></div>
+            </header>
+
+            <!-- Course header as a card on hub page -->
+            <section id="course-header" class="card">
+                <div class="ch-inner">
+                    <h1 class="ch-title">Web Development Fundamentals</h1>
+                    <p class="ch-meta">
+                        <span class="cat"><i class="fas fa-tags"></i> Category: Frontend Development</span>
+                        <span>•</span>
+                        <span class="inst"><i class="fas fa-user-tie"></i> Instructor: Dr. Sarah Johnson</span>
+                        <span>•</span>
+                        <span class="dur"><i class="fas fa-clock"></i> Duration: 8 weeks</span>
+                    </p>
+                    <p class="ch-desc">Learn HTML and CSS from the ground up and build a strong foundation in modern, <br> accessible, and responsive web development.</p>
+                    <div class="ch-progress" aria-label="Overall Progress">
+                        <div class="bar"><div class="fill" style="width:65%"></div></div>
+                        <small class="pct">65% Complete</small>
+                    </div>
+                </div>
+            </section>
+            <!-- Hub links to standalone pages -->
+            <section class="page-shell" style="padding-top:0;">
+                <nav class="tabs" aria-label="Course pages">
+                    <a class="tab-btn" href="/templates/curriculum.html">Curriculum</a>
+                    <a class="tab-btn" href="/templates/overview.html">Overview</a>
+                    <a class="tab-btn" href="/templates/instructor.html">Instructor</a>
+                </nav>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

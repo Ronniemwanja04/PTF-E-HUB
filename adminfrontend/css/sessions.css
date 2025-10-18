@@ -1,0 +1,2 @@
+.list { list-style:none; display:grid; gap:.6rem; padding:0; }
+.list li { display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid var(--gray-200); border-radius:8px; padding:.6rem .75rem; }

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTech LMS - Community</title>
+    <link rel="icon" type="image/png" href="/images/logo New.png">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/community.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/images/logo New.png" alt="PrimeTech Foundation Logo">
+                    <span>PrimeTech LMS</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="/html/Index.html#dashboard"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="/html/courses.html"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+                    <li><a href="/html/Class-session.html"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
+                    <li><a href="/html/submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+                    <li><a class="active" href="/html/community.html"><i class="fas fa-users"></i> <span>Community</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <h1>Community</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input id="globalSearch" type="text" placeholder="Search groups...">
+                        <button id="globalSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                        <span class="user-name">Student</span>
+                        <i class="fas fa-caret-down"></i>
+                        <div class="user-dropdown">
+                            <a href="#profile"><i class="fas fa-user-circle"></i> Profile</a>
+                            <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Learner Groups</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="filters">
+                            <div class="filter-row">
+                                <div class="filter-group">
+                                    <label for="searchInput">Search</label>
+                                    <input id="searchInput" type="text" placeholder="Search by group or topic">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="topicSelect">Topic</label>
+                                    <select id="topicSelect">
+                                        <option value="all">All topics</option>
+                                        <option value="Data">Data</option>
+                                        <option value="Development">Development</option>
+                                        <option value="Design">Design</option>
+                                        <option value="Security">Security</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Cloud">Cloud</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label for="statusSelect">Membership</label>
+                                    <select id="statusSelect">
+                                        <option value="all">All</option>
+                                        <option value="joined">My groups</option>
+                                        <option value="not-joined">Not joined</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul id="groupList" class="group-list">
+                            <li class="group-item" data-topic="Data" data-joined="false">
+                                <div class="group-left"><div class="group-thumb">DS</div></div>
+                                <div class="group-main">
+                                    <div class="group-top"><h3 class="group-title">Data Science Circle</h3><span class="count">256 members</span></div>
+                                    <p class="group-desc">Discuss Python, notebooks, and ML basics. Weekly challenges and peer reviews.</p>
+                                    <div class="group-meta">
+                                        <span class="meta"><i class="fa-solid fa-layer-group"></i> Topic: Data</span>
+                                        <span class="meta"><i class="fa-regular fa-clock"></i> Meets: Fridays</span>
+                                    </div>
+                                    <div class="group-actions"><button class="btn-join" data-state="join">Join</button></div>
+                                </div>
+                            </li>
+                            <li class="group-item" data-topic="Development" data-joined="true">
+                                <div class="group-left"><div class="group-thumb">WD</div></div>
+                                <div class="group-main">
+                                    <div class="group-top"><h3 class="group-title">Web Dev Crew</h3><span class="count">310 members</span></div>
+                                    <p class="group-desc">Frontend and backend study group. Share resources, pair program, ship projects.</p>
+                                    <div class="group-meta">
+                                        <span class="meta"><i class="fa-solid fa-layer-group"></i> Topic: Development</span>
+                                        <span class="meta"><i class="fa-regular fa-clock"></i> Meets: Wednesdays</span>
+                                    </div>
+                                    <div class="group-actions"><button class="btn-join" data-state="leave">Leave</button></div>
+                                </div>
+                            </li>
+                            <li class="group-item" data-topic="Design" data-joined="false">
+                                <div class="group-left"><div class="group-thumb">UX</div></div>
+                                <div class="group-main">
+                                    <div class="group-top"><h3 class="group-title">UI/UX Guild</h3><span class="count">180 members</span></div>
+                                    <p class="group-desc">Critique sessions, portfolio reviews, and Figma tips to elevate your work.</p>
+                                    <div class="group-meta">
+                                        <span class="meta"><i class="fa-solid fa-layer-group"></i> Topic: Design</span>
+                                        <span class="meta"><i class="fa-regular fa-clock"></i> Meets: Mondays</span>
+                                    </div>
+                                    <div class="group-actions"><button class="btn-join" data-state="join">Join</button></div>
+                                </div>
+                            </li>
+                            <li class="group-item" data-topic="Security" data-joined="false">
+                                <div class="group-left"><div class="group-thumb">CY</div></div>
+                                <div class="group-main">
+                                    <div class="group-top"><h3 class="group-title">Cybersec Watch</h3><span class="count">142 members</span></div>
+                                    <p class="group-desc">Blue team basics, threat intel sharing, and capture-the-flag practice.</p>
+                                    <div class="group-meta">
+                                        <span class="meta"><i class="fa-solid fa-layer-group"></i> Topic: Security</span>
+                                        <span class="meta"><i class="fa-regular fa-clock"></i> Meets: Saturdays</span>
+                                    </div>
+                                    <div class="group-actions"><button class="btn-join" data-state="join">Join</button></div>
+                                </div>
+                            </li>
+                            <li class="group-item" data-topic="Marketing" data-joined="false">
+                                <div class="group-left"><div class="group-thumb">DM</div></div>
+                                <div class="group-main">
+                                    <div class="group-top"><h3 class="group-title">Digital Marketers Hub</h3><span class="count">220 members</span></div>
+                                    <p class="group-desc">Content strategy, social calendars, analytics, and campaign retrospectives.</p>
+                                    <div class="group-meta">
+                                        <span class="meta"><i class="fa-solid fa-layer-group"></i> Topic: Marketing</span>
+                                        <span class="meta"><i class="fa-regular fa-clock"></i> Meets: Thursdays</span>
+                                    </div>
+                                    <div class="group-actions"><button class="btn-join" data-state="join">Join</button></div>
+                                </div>
+                            </li>
+                            <li class="group-item" data-topic="Cloud" data-joined="true">
+                                <div class="group-left"><div class="group-thumb">CL</div></div>
+                                <div class="group-main">
+                                    <div class="group-top"><h3 class="group-title">Cloud Learners</h3><span class="count">95 members</span></div>
+                                    <p class="group-desc">Hands-on labs, certifications study sessions, and cloud architecture basics.</p>
+                                    <div class="group-meta">
+                                        <span class="meta"><i class="fa-solid fa-layer-group"></i> Topic: Cloud</span>
+                                        <span class="meta"><i class="fa-regular fa-clock"></i> Meets: Biweekly</span>
+                                    </div>
+                                    <div class="group-actions"><button class="btn-join" data-state="leave">Leave</button></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">PrimeTech Social Channels</h2>
+                    </div>
+                    <div class="section-body">
+                        <ul class="links-list">
+                            <li>
+                                <a class="social-link" href="https://www.facebook.com/primetech" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-facebook"></i> Facebook
+                                </a>
+                            </li>
+                            <li>
+                                <a class="social-link" href="https://www.instagram.com/primetech" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-instagram"></i> Instagram
+                                </a>
+                            </li>
+                            <li>
+                                <a class="social-link" href="https://x.com/primetech" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-x-twitter"></i> X (Twitter)
+                                </a>
+                            </li>
+                            <li>
+                                <a class="social-link" href="https://www.youtube.com/@primetech" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-youtube"></i> YouTube Channel
+                                </a>
+                            </li>
+                            <li>
+                                <a class="social-link" href="https://wa.me/0725023365" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Community
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <p>&copy; 2025 PrimeTech Foundation. All rights reserved.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            menuToggle.addEventListener('click', function(){ sidebar.classList.toggle('active'); });
+
+            const list = document.getElementById('groupList');
+            const searchInput = document.getElementById('searchInput');
+            const globalSearch = document.getElementById('globalSearch');
+            const globalSearchBtn = document.getElementById('globalSearchBtn');
+            const topicSelect = document.getElementById('topicSelect');
+            const statusSelect = document.getElementById('statusSelect');
+
+            function applyFilters(){
+                const q = (searchInput.value || globalSearch.value || '').toLowerCase().trim();
+                const topic = topicSelect.value;
+                const status = statusSelect.value;
+
+                Array.from(list.children).forEach(function(item){
+                    const title = item.querySelector('.group-title').textContent.toLowerCase();
+                    const desc = item.querySelector('.group-desc').textContent.toLowerCase();
+                    const itemTopic = item.getAttribute('data-topic');
+                    const joined = item.getAttribute('data-joined') === 'true';
+
+                    const matchesText = !q || title.includes(q) || desc.includes(q);
+                    const matchesTopic = topic === 'all' || topic === itemTopic;
+                    const matchesStatus = status === 'all' || (status === 'joined' && joined) || (status === 'not-joined' && !joined);
+
+                    item.style.display = (matchesText && matchesTopic && matchesStatus) ? '' : 'none';
+                });
+            }
+
+            [searchInput, topicSelect, statusSelect].forEach(function(el){
+                el.addEventListener('input', applyFilters);
+                el.addEventListener('change', applyFilters);
+            });
+            globalSearch.addEventListener('input', function(){ searchInput.value = this.value; applyFilters(); });
+            globalSearchBtn.addEventListener('click', function(){ applyFilters(); });
+
+            // Join/Leave interactions (client-side only)
+            list.addEventListener('click', function(e){
+                const btn = e.target.closest('.btn-join');
+                if (!btn) return;
+                const item = btn.closest('.group-item');
+                const joined = item.getAttribute('data-joined') === 'true';
+                item.setAttribute('data-joined', joined ? 'false' : 'true');
+                btn.textContent = joined ? 'Join' : 'Leave';
+                btn.setAttribute('data-state', joined ? 'join' : 'leave');
+                applyFilters();
+            });
+
+            applyFilters();
+        });
+    </script>
+</body>
+
+</html>
+
+

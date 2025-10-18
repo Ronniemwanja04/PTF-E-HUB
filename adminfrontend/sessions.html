@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/images/logo New.png" />
+  <title>Manage Sessions • PrimeTech LMS</title>
+  <link rel="stylesheet" href="./css/admin-base.css" />
+  <link rel="stylesheet" href="./css/sessions.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body data-role="staff">
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <img src="/images/logo New.png" alt="PrimeTech Foundation Logo" />
+          <span>PrimeTech LMS</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <ul>
+          <li><a href="./index.html"><i class="fas fa-gauge"></i> <span>Dashboard</span></a></li>
+          <li><a href="./users.html"><i class="fas fa-users"></i> <span>Users</span></a></li>
+          <li class="has-sub">
+            <a href="./courses.html"><i class="fas fa-book"></i> <span>Courses</span></a>
+            <button class="sub-toggle" aria-label="Toggle Courses submenu"><i class="fas fa-caret-down"></i></button>
+            <div class="submenu">
+              <a href="./courses.html">Catalog</a>
+              <a href="./course-content.html">Content Manager</a>
+            </div>
+          </li>
+          <li><a href="./sessions.html" class="active"><i class="fas fa-calendar-alt"></i> <span>Sessions</span></a></li>
+          <li><a href="./submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+          <li><a href="./community.html"><i class="fas fa-comments"></i> <span>Community</span></a></li>
+          <li><a href="./settings.html"><i class="fas fa-gear"></i> <span>Settings</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+          <h1>Sessions</h1>
+        </div>
+        <div class="header-right">
+          <div class="search-bar">
+            <input type="text" id="sessionSearch" placeholder="Search sessions..." />
+            <button id="sessionSearchBtn"><i class="fas fa-search"></i></button>
+          </div>
+          <div class="notification-icon"><i class="fas fa-bell"></i></div>
+          <div class="user-profile" tabindex="0" aria-expanded="false">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <span class="user-name">Staff</span>
+            <i class="fas fa-caret-down"></i>
+            <div class="user-dropdown">
+              <a href="#profile"><i class="fas fa-user-circle"></i> Profile</a>
+              <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page">
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Upcoming</h2>
+            <div class="inline">
+              <div class="dropdown">
+                <button class="dropdown-toggle"><i class="fas fa-filter"></i> Filter</button>
+                <div class="dropdown-menu">
+                  <button data-filter="all">All</button>
+                  <button data-filter="web">Web Dev</button>
+                  <button data-filter="data">Data Science</button>
+                </div>
+              </div>
+              <button class="btn primary" id="openCreateSession"><i class="fas fa-plus"></i> New Session</button>
+            </div>
+          </div>
+          <div class="section-body">
+            <ul id="sessionList" class="list"></ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Schedule Session</h2>
+          </div>
+          <div class="section-body">
+            <form class="form-grid" id="sessionForm" data-enhanced>
+              <div class="form-row">
+                <input type="hidden" id="sessionId" />
+                <div class="form-field">
+                  <label class="label" for="sessionTitle">Title</label>
+                  <input class="input" id="sessionTitle" required />
+                </div>
+                <div class="form-field">
+                  <label class="label" for="sessionCourse">Course</label>
+                  <select class="select" id="sessionCourse">
+                    <option value="web">Web Development Fundamentals</option>
+                    <option value="data">Data Science Foundations</option>
+                    <option value="design">Graphic Design Basics</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="label" for="sessionDate">Date</label>
+                  <input class="input" id="sessionDate" type="date" required />
+                </div>
+                <div class="form-field">
+                  <label class="label" for="sessionTime">Time</label>
+                  <input class="input" id="sessionTime" type="time" required />
+                </div>
+                <div class="form-field full">
+                  <button class="btn primary" type="submit"><i class="fas fa-save"></i> Save Session</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <p>&copy; 2025 PrimeTech Foundation. All rights reserved.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./js/admin.js"></script>
+  <script src="./js/sessions.js"></script>
+</body>
+</html>

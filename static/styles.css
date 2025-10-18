@@ -147,11 +147,11 @@ body {
     font-weight: 600;
 }
 
-.header-right {
+.header-right{
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 1.3rem;
+    gap: 1rem;
+    position: relative;
 }
 
 .user-profile {
@@ -159,6 +159,7 @@ body {
     align-items: center;
     cursor: pointer;
     gap: 0.5rem;
+    position: relative;
 }
 
 .user-avatar img {
@@ -197,7 +198,45 @@ body {
     cursor: pointer;
 }
 
+/* User Dropdown */
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background: white;
+    color: var(--gray-800);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+    flex-direction: column;
+    min-width: 150px;
+    z-index: 200;
+    padding: 0.5rem 0;
+}
 
+.user-profile:hover .user-dropdown, .user-profile.open .user-dropdown {
+    display: flex;
+}
+.user-dropdown a {
+    padding: 0.8rem 1.2rem;
+    text-decoration: none;
+    color: var(--gray-800);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+.user-dropdown a:hover {
+    background-color: var(--gray-100);
+}
+
+.user-profile.open .user-dropdown {
+    display: flex;
+    z-index: 200;
+}
+
+/* main Content dashboard */
 .content {
     padding: 1.5rem;
 }
@@ -397,6 +436,23 @@ body {
 .btn-continue:hover {
     background: #d97c0f;
 }
+
+.section-button {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    text-align: right;
+}
+.btn-view-all {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
 
 @media (max-width: 992px) {
     .content {
@@ -603,4 +659,15 @@ body {
         min-width: 44px;
         min-height: 44px;
     }
+}
+
+.footer {
+    background: white;
+    color: black;
+    text-align: center;
+    padding: 1rem 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    margin-top: 1.5rem;
 }

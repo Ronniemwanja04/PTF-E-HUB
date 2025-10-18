@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTech LMS - Class Sessions</title>
+    <link rel="icon" type="image/png" href="/images/logo New.png">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/class-session.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/images/logo New.png" alt="PrimeTech Foundation Logo">
+                    <span>PrimeTech LMS</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="/html/Index.html#dashboard"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="/html/courses.html"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+                    <li><a class="active" href="/html/Class-session.html"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
+                    <li><a href="/html/submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+                    <li><a href="/html/community.html"><i class="fas fa-users"></i> <span>Community</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <h1>Class Sessions</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input id="globalSearch" type="text" placeholder="Search classes...">
+                        <button id="globalSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                        <span class="user-name">Student</span>
+                        <i class="fas fa-caret-down"></i>
+                        <div class="user-dropdown">
+                            <a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+                            <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="sessions-grid">
+                    <div class="sessions-col">
+                        <section class="section">
+                            <div class="section-header">
+                                <h2 class="section-title">This Week's Schedule</h2>
+                            </div>
+                            <div class="section-body">
+                                <ul id="weekList" class="week-list">
+                                    <!-- schedule injected by JS -->
+                                </ul>
+                            </div>
+                        </section>
+                        <section class="section">
+                            <div class="section-header">
+                                <h2 class="section-title">Calendar</h2>
+                            </div>
+                            <div class="section-body">
+                                <div class="calendar">
+                                    <div class="calendar-header">
+                                        <button id="prevMonth" class="nav-btn" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                                        <div class="month-label" id="monthLabel">Month YYYY</div>
+                                        <button id="nextMonth" class="nav-btn" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                                        <button id="todayBtn" class="today-btn">Today</button>
+                                    </div>
+                                    <div class="calendar-grid" id="calendarGrid">
+                                        <div class="dow">Sun</div>
+                                        <div class="dow">Mon</div>
+                                        <div class="dow">Tue</div>
+                                        <div class="dow">Wed</div>
+                                        <div class="dow">Thu</div>
+                                        <div class="dow">Fri</div>
+                                        <div class="dow">Sat</div>
+                                        <!-- days injected by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+
+                    </div>
+
+                    <aside class="sessions-col side-col">
+                        <section class="section">
+                            <div class="section-header">
+                                <h2 class="section-title">Upcoming Special Events</h2>
+                            </div>
+                            <div class="section-body">
+                                <ul id="eventList" class="events-list">
+                                    <!-- events injected by JS -->
+                                </ul>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+
+                <footer class="footer">
+                    <p>&copy; 2025 PrimeTech Foundation. All rights reserved.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            menuToggle.addEventListener('click', function(){ sidebar.classList.toggle('active'); });
+
+            const monthLabel = document.getElementById('monthLabel');
+            const calendarGrid = document.getElementById('calendarGrid');
+            const weekList = document.getElementById('weekList');
+            const eventList = document.getElementById('eventList');
+            const prevBtn = document.getElementById('prevMonth');
+            const nextBtn = document.getElementById('nextMonth');
+            const todayBtn = document.getElementById('todayBtn');
+
+            let current = new Date();
+            current.setDate(1);
+            let selected = new Date();
+
+            // Placeholder classes map by YYYY-MM-DD
+            const classes = {
+                // Populate a few recurring placeholders for demo
+            };
+
+            function formatDateKey(d){
+                const y = d.getFullYear();
+                const m = String(d.getMonth()+1).padStart(2,'0');
+                const day = String(d.getDate()).padStart(2,'0');
+                return y + '-' + m + '-' + day;
+            }
+
+            function getWeekRange(date){
+                const day = date.getDay();
+                const start = new Date(date);
+                start.setDate(date.getDate() - day);
+                const days = [];
+                for (let i=0; i<7; i++){
+                    const d = new Date(start);
+                    d.setDate(start.getDate()+i);
+                    days.push(d);
+                }
+                return days;
+            }
+
+            function seedDemoEntries(baseDate){
+                // simple recurring schedules on Mon/Wed/Fri
+                const weekDays = getWeekRange(baseDate);
+                weekDays.forEach(function(d){
+                    const key = formatDateKey(d);
+                    const dow = d.getDay();
+                    const items = [];
+                    if (dow === 1) items.push({ time: '09:00', title: 'Web Dev - Flexbox & Grid', course: 'Web Development Essentials', instructor: 'David Otieno', url: 'https://meet.google.com/your-webdev-link' });
+                    if (dow === 3) items.push({ time: '11:00', title: 'Data Science - Pandas 101', course: 'Data Science Foundations', instructor: 'Mary Wanjiru', url: 'https://zoom.us/j/0000000001' });
+                    if (dow === 5) items.push({ time: '14:00', title: 'Graphic Design - Color Theory', course: 'Graphic Design Basics', instructor: 'Aisha Mwangi', url: 'https://teams.microsoft.com/l/meetup-join/your-graphic-link' });
+                    if (items.length) classes[key] = items;
+                });
+            }
+
+            function renderCalendar(){
+                // header
+                const monthName = current.toLocaleString('default', { month: 'long' });
+                monthLabel.textContent = monthName + ' ' + current.getFullYear();
+
+                // clear previous days (keep DOW headers = first 7 children)
+                while (calendarGrid.children.length > 7) calendarGrid.removeChild(calendarGrid.lastChild);
+
+                const firstDayIndex = new Date(current.getFullYear(), current.getMonth(), 1).getDay();
+                const daysInMonth = new Date(current.getFullYear(), current.getMonth()+1, 0).getDate();
+
+                // leading blanks
+                for (let i=0;i<firstDayIndex;i++){
+                    const cell = document.createElement('div');
+                    cell.className = 'day blank';
+                    calendarGrid.appendChild(cell);
+                }
+
+                // actual days
+                for (let d=1; d<=daysInMonth; d++){
+                    const date = new Date(current.getFullYear(), current.getMonth(), d);
+                    const key = formatDateKey(date);
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.className = 'day';
+                    cell.setAttribute('data-date', key);
+                    cell.innerHTML = '<span class="num">' + d + '</span>' + (classes[key] ? '<span class="dot" aria-hidden="true"></span>' : '');
+                    if (sameDay(date, new Date())) cell.classList.add('today');
+                    if (sameDay(date, selected)) cell.classList.add('selected');
+                    cell.addEventListener('click', function(){ selected = date; renderCalendar(); renderWeek(); });
+                    calendarGrid.appendChild(cell);
+                }
+            }
+
+            function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+
+            function renderWeek(){
+                // seed weekly demo around selected date
+                seedDemoEntries(selected);
+                weekList.innerHTML = '';
+                const days = getWeekRange(selected);
+                days.forEach(function(d){
+                    const key = formatDateKey(d);
+                    const dayLabel = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+                    const li = document.createElement('li');
+                    li.className = 'week-item';
+                    const items = classes[key] || [];
+                    let sessionsHtml = '';
+                    if (items.length === 0) {
+                        sessionsHtml = '<div class="empty">No classes</div>';
+                    } else {
+                        sessionsHtml = items.map(function(s){
+                            const linkHtml = s.url ? '<a class="join-btn" href="' + s.url + '" target="_blank" rel="noopener">Join</a>' : '';
+                            return '<div class="session">'
+                                + '<div class="time">' + s.time + '</div>'
+                                + '<div class="info">'
+                                + '<div class="title">' + s.title + '</div>'
+                                + '<div class="meta">'
+                                + '<span class="meta-item"><i class="fa-solid fa-book"></i> ' + s.course + '</span>'
+                                + '<span class="meta-item"><i class="fa-solid fa-user-tie"></i> ' + s.instructor + '</span>'
+                                + '</div>'
+                                + '</div>'
+                                + linkHtml
+                                + '</div>';
+                        }).join('');
+                    }
+                    li.innerHTML = '<div class="day-head">' + dayLabel + '</div>' + sessionsHtml;
+                    weekList.appendChild(li);
+                });
+            }
+
+            // Special events (placeholder data)
+            const specialEvents = [
+                { date: 'Friday', time: '18:00', title: 'Masterclass: Building Your Portfolio', type: 'masterclass', url: 'https://zoom.us/j/0000001234' },
+                { date: 'Saturday', time: '16:00', title: 'Game Day: Coding Challenges', type: 'game', url: 'https://discord.gg/your-server' },
+                { date: 'Wednesday', time: '19:30', title: 'Webinar: Intro to Cloud Careers', type: 'webinar', url: 'https://youtube.com/live/your-stream' }
+            ];
+
+            function renderEvents(){
+                if (!eventList) return;
+                eventList.innerHTML = specialEvents.map(function(ev){
+                    return '<li class="event-item">'
+                        + '<div class="event-main">'
+                        + '<div class="event-title">' + ev.title + '</div>'
+                        + '<div class="event-sub">' + ev.date + ' • ' + ev.time + '</div>'
+                        + '<div class="event-meta">'
+                        + '<span class="event-badge ' + ev.type + '">' + ev.type.charAt(0).toUpperCase() + ev.type.slice(1) + '</span>'
+                        + '</div>'
+                        + '</div>'
+                        + '<a class="join-btn" href="' + ev.url + '" target="_blank" rel="noopener">Join</a>'
+                        + '</li>';
+                }).join('');
+            }
+
+            prevBtn.addEventListener('click', function(){ current.setMonth(current.getMonth()-1); renderCalendar(); });
+            nextBtn.addEventListener('click', function(){ current.setMonth(current.getMonth()+1); renderCalendar(); });
+            todayBtn.addEventListener('click', function(){ const t = new Date(); current = new Date(t.getFullYear(), t.getMonth(), 1); selected = t; renderCalendar(); renderWeek(); });
+
+            // init
+            renderCalendar();
+            renderWeek();
+            renderEvents();
+        });
+    </script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeTech LMS - Profile</title>
+    <link rel="icon" type="image/png" href="/images/logo New.png">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/images/logo New.png" alt="PrimeTech Foundation Logo">
+                    <span>PrimeTech LMS</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="/html/Index.html#dashboard"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+                    <li><a href="/html/courses.html"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+                    <li><a href="/html/Class-session.html"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
+                    <li><a href="/html/submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+                    <li><a href="/html/community.html"><i class="fas fa-users"></i> <span>Community</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+                    <h1>Profile</h1>
+                </div>
+            </header>
+
+            <div class="content">
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Student Details</h2>
+                    </div>
+                    <div class="section-body">
+                        <div class="profile-grid">
+                            <div class="profile-card">
+                                <div class="avatar"><i class="fas fa-user"></i></div>
+                                <div class="info">
+                                    <div class="row"><span class="label">Name</span><span class="value" id="nameValue">Ian Githinji</span></div>
+                                    <div class="row"><span class="label">Email</span><span class="value" id="emailValue">student@example.com</span></div>
+                                    <div class="row"><span class="label">Phone</span><span class="value" id="phoneValue">+254700000000</span></div>
+                                    <div class="row"><span class="label">Enrolled Courses</span><span class="value">Data Science, Web Dev, Graphic Design</span></div>
+                                </div>
+                            </div>
+
+                            <div class="billing-card">
+                                <h3>Payments</h3>
+                                <div class="amounts">
+                                    <div class="amount">
+                                        <span class="label">Total Due</span>
+                                        <span class="value" id="totalDue">KES 0</span>
+                                    </div>
+                                    <div class="amount">
+                                        <span class="label">Amount Paid</span>
+                                        <span class="value accent" id="amountPaid">KES 0</span>
+                                    </div>
+                                </div>
+                                <div class="actions">
+                                    <button id="payBtn" class="btn-pay">Make Payment</button>
+                                </div>
+                                <p class="note">Demo only: payments stored in your browser.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <p>&copy; 2025 PrimeTech Foundation. All rights reserved.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            menuToggle.addEventListener('click', function(){ sidebar.classList.toggle('active'); });
+
+            const amountPaidEl = document.getElementById('amountPaid');
+            const totalDueEl = document.getElementById('totalDue');
+            const payBtn = document.getElementById('payBtn');
+
+            const STORAGE_KEY = 'primetech_amount_paid';
+            const STORAGE_DUE_KEY = 'primetech_total_due';
+
+            // Initialize with demo values if not present
+            if (localStorage.getItem(STORAGE_DUE_KEY) === null) localStorage.setItem(STORAGE_DUE_KEY, '0');
+            if (localStorage.getItem(STORAGE_KEY) === null) localStorage.setItem(STORAGE_KEY, '0');
+
+            function formatKES(amount){
+                return 'KES ' + Number(amount).toLocaleString('en-KE');
+            }
+
+            function load(){
+                const paid = Number(localStorage.getItem(STORAGE_KEY) || '0');
+                const due = Number(localStorage.getItem(STORAGE_DUE_KEY) || '0');
+                amountPaidEl.textContent = formatKES(paid);
+                totalDueEl.textContent = formatKES(due);
+            }
+
+            payBtn.addEventListener('click', function(){
+                const input = prompt('Enter payment amount (KES):');
+                const amt = Number(input);
+                if (!isFinite(amt) || amt <= 0) return;
+                const current = Number(localStorage.getItem(STORAGE_KEY) || '0');
+                localStorage.setItem(STORAGE_KEY, String(current + amt));
+                load();
+                alert('Payment recorded: KES ' + amt.toLocaleString('en-KE'));
+            });
+
+            load();
+        });
+    </script>
+</body>
+
+</html>
+
+

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/images/logo New.png" />
+  <title>Section • PrimeTech LMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="content.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="course-page">
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <img src="/images/logo New.png" alt="PrimeTech Foundation Logo" />
+          <span>PrimeTech LMS</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <ul>
+          <li><a href="/html/Index.html" class="active"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+          <li><a href="/html/courses.html"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+          <li><a href="/html/Class-session.html"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
+          <li><a href="/html/submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+          <li><a href="/html/community.html"><i class="fas fa-users"></i> <span>Community</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+          <h1 id="pageTitle">Section</h1>
+        </div>
+        <div class="header-right"></div>
+      </header>
+
+      <!-- Course header as a card -->
+      <section id="course-header" class="card">
+        <div class="ch-inner">
+          <h1 class="ch-title" id="courseTitle">Web Development Fundamentals</h1>
+          <p class="ch-meta">
+            <span class="cat"><i class="fas fa-tags"></i> Category: Frontend Development</span>
+            <span>•</span>
+            <span class="inst"><i class="fas fa-user-tie"></i> Instructor: Dr. Sarah Johnson</span>
+            <span>•</span>
+            <span class="dur"><i class="fas fa-clock"></i> Duration: 8 weeks</span>
+            <a href="/templates/instructor.html" class="ch-link">View Instructor</a>
+          </p>
+          <p class="ch-desc" id="courseDesc">Learn HTML and CSS from the ground up and build a strong foundation in modern, accessible, and responsive web development.</p>
+          <div class="ch-progress" aria-label="Overall Progress">
+            <div class="bar"><div class="fill" style="width:65%"></div></div>
+            <small class="pct">65% Complete</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs under the course header -->
+      <section class="page-shell" style="padding-top:0;">
+        <nav class="tabs" aria-label="Course pages">
+          <a class="tab-btn" href="/templates/curriculum.html">Curriculum</a>
+          <a class="tab-btn" href="/templates/overview.html">Overview</a>
+          <a class="tab-btn" href="/templates/instructor.html">Instructor</a>
+        </nav>
+      </section>
+
+      <!-- Section Content -->
+      <section class="page-shell" id="sectionShell">
+        <nav aria-label="Breadcrumb" style="margin-bottom:10px; font-size:0.95rem;">
+          <a class="link" href="/templates/curriculum.html">Curriculum</a>
+          <span> / </span>
+          <span id="crumbModule">Module</span>
+          <span> / </span>
+          <strong id="crumbSection">Section</strong>
+        </nav>
+        <article class="card" style="padding:12px 14px;">
+          <h2 id="sectionTitle" style="margin-bottom:8px;">Section</h2>
+          <div id="sectionBody"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Simple content config for 6 modules with 5 sections
+    const Course = {
+      title: 'Web Development Fundamentals',
+      description: 'Learn HTML and CSS from the ground up and build a strong foundation in modern, accessible, and responsive web development.'
+    };
+    const Modules = {
+      1: {
+        name: 'HTML & CSS Basics',
+        intro: { title: 'Introduction', body: '<p>Overview of HTML structure, semantic tags, and CSS fundamentals.</p>' },
+        notes: { title: 'Module Notes', body: '<p>Key tags, CSS selectors, and common patterns. See <a class="link" href="/templates/notes_m1.html">full notes</a>.</p>' },
+        class: { title: 'Class Recordings & External Links', body: '<ul><li><a class="link" href="#">Lecture 1 Recording</a></li><li><a class="link" href="#">MDN: HTML Elements</a></li></ul>' },
+        survey: { title: 'Module Survey', body: '<button class="btn">Start Survey</button>' },
+        assignment: { title: 'Module Assignment', body: '<p>Build a semantic homepage with a responsive header and footer.</p><button class="btn">Submit Assignment</button>' }
+      },
+      2: {
+        name: 'CSS Layouts',
+        intro: { title: 'Introduction', body: '<p>Layout techniques with Flexbox and Grid.</p>' },
+        notes: { title: 'Module Notes', body: '<p>Flexbox axes, Grid tracks, and responsive breakpoints.</p>' },
+        class: { title: 'Class Recordings & External Links', body: '<ul><li><a class="link" href="#">Flexbox Deep Dive</a></li><li><a class="link" href="#">CSS Grid Garden</a></li></ul>' },
+        survey: { title: 'Module Survey', body: '<button class="btn">Start Survey</button>' },
+        assignment: { title: 'Module Assignment', body: '<p>Create a responsive 2-column layout with a sticky sidebar.</p><button class="btn">Submit Assignment</button>' }
+      },
+      3: {
+        name: 'Forms & Accessibility',
+        intro: { title: 'Introduction', body: '<p>Building accessible forms and using ARIA wisely.</p>' },
+        notes: { title: 'Module Notes', body: '<p>Labels, inputs, validation, and keyboard navigation.</p>' },
+        class: { title: 'Class Recordings & External Links', body: '<ul><li><a class="link" href="#">Accessible Forms Guide</a></li></ul>' },
+        survey: { title: 'Module Survey', body: '<button class="btn">Start Survey</button>' },
+        assignment: { title: 'Module Assignment', body: '<p>Build a signup form with accessible validation.</p><button class="btn">Submit Assignment</button>' }
+      },
+      4: {
+        name: 'Responsive Design',
+        intro: { title: 'Introduction', body: '<p>Mobile-first CSS and fluid media.</p>' },
+        notes: { title: 'Module Notes', body: '<p>Breakpoints, container queries, and responsive images.</p>' },
+        class: { title: 'Class Recordings & External Links', body: '<ul><li><a class="link" href="#">Responsive Patterns</a></li></ul>' },
+        survey: { title: 'Module Survey', body: '<button class="btn">Start Survey</button>' },
+        assignment: { title: 'Module Assignment', body: '<p>Make a landing page responsive across devices.</p><button class="btn">Submit Assignment</button>' }
+      },
+      5: {
+        name: 'CSS Architecture',
+        intro: { title: 'Introduction', body: '<p>Maintainable CSS strategies.</p>' },
+        notes: { title: 'Module Notes', body: '<p>BEM, utility classes, and scoping patterns.</p>' },
+        class: { title: 'Class Recordings & External Links', body: '<ul><li><a class="link" href="#">BEM Methodology</a></li></ul>' },
+        survey: { title: 'Module Survey', body: '<button class="btn">Start Survey</button>' },
+        assignment: { title: 'Module Assignment', body: '<p>Refactor CSS of a small project using a chosen convention.</p><button class="btn">Submit Assignment</button>' }
+      },
+      6: {
+        name: 'Final Project',
+        intro: { title: 'Introduction', body: '<p>Plan and build a multi-page responsive site.</p>' },
+        notes: { title: 'Module Notes', body: '<p>Checklist, QA, and deployment tips.</p>' },
+        class: { title: 'Class Recordings & External Links', body: '<ul><li><a class="link" href="#">Performance basics</a></li></ul>' },
+        survey: { title: 'Module Survey', body: '<button class="btn">Start Survey</button>' },
+        assignment: { title: 'Module Assignment', body: '<p>Deliver the final website and documentation.</p><button class="btn">Submit Assignment</button>' }
+      }
+    };
+
+    function getParams() {
+      const params = new URLSearchParams(window.location.search);
+      const module = parseInt(params.get('module'), 10);
+      const section = (params.get('section') || '').toLowerCase();
+      return { module, section };
+    }
+
+    function render() {
+      const { module, section } = getParams();
+      const mod = Modules[module];
+      const sec = mod && mod[section];
+
+      // Fallbacks
+      const moduleName = mod ? mod.name : 'Module';
+      const sectionTitle = sec ? sec.title : 'Section';
+      const sectionBody = sec ? sec.body : '<p>Content not found.</p>';
+
+      // Header bindings
+      document.getElementById('courseTitle').textContent = Course.title;
+      document.getElementById('pageTitle').textContent = sectionTitle;
+
+      // Breadcrumbs and article
+      document.getElementById('crumbModule').textContent = `Module ${module}: ${moduleName}`;
+      document.getElementById('crumbSection').textContent = sectionTitle;
+      document.getElementById('sectionTitle').textContent = sectionTitle;
+      document.getElementById('sectionBody').innerHTML = sectionBody;
+    }
+
+    render();
+  </script>
+</body>
+</html>

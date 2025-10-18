@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/images/logo New.png" />
+  <title>Admin Dashboard • PrimeTech LMS</title>
+  <link rel="stylesheet" href="./css/admin-base.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body data-role="admin">
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <img src="/images/logo New.png" alt="PrimeTech Foundation Logo" />
+          <span>PrimeTech LMS</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <ul>
+          <li><a href="./index.html" class="active"><i class="fas fa-gauge"></i> <span>Dashboard</span></a></li>
+          <li><a href="./users.html"><i class="fas fa-users"></i> <span>Users</span></a></li>
+          <li class="has-sub">
+            <a href="./courses.html"><i class="fas fa-book"></i> <span>Courses</span></a>
+            <button class="sub-toggle" aria-label="Toggle Courses submenu"><i class="fas fa-caret-down"></i></button>
+            <div class="submenu">
+              <a href="./courses.html">Catalog</a>
+              <a href="./course-content.html">Content Manager</a>
+            </div>
+          </li>
+          <li><a href="./sessions.html"><i class="fas fa-calendar-alt"></i> <span>Sessions</span></a></li>
+          <li><a href="./submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
+          <li><a href="./community.html"><i class="fas fa-comments"></i> <span>Community</span></a></li>
+          <li><a href="./settings.html"><i class="fas fa-gear"></i> <span>Settings</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+          <h1>Admin Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <div class="search-bar">
+            <input type="text" placeholder="Search..." />
+            <button><i class="fas fa-search"></i></button>
+          </div>
+          <div class="notification-icon"><i class="fas fa-bell"></i></div>
+          <div class="user-profile" tabindex="0" aria-expanded="false">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <span class="user-name">Admin</span>
+            <i class="fas fa-caret-down"></i>
+            <div class="user-dropdown">
+              <a href="#profile"><i class="fas fa-user-circle"></i> Profile</a>
+              <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page">
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="inline">
+              <div class="dropdown">
+                <button class="dropdown-toggle"><i class="fas fa-plus"></i> Create</button>
+                <div class="dropdown-menu">
+                  <button onclick="location.href='users.html'">New User</button>
+                  <button onclick="location.href='courses.html'">New Course</button>
+                  <button onclick="location.href='sessions.html'">New Session</button>
+                </div>
+              </div>
+              <a class="btn" href="./settings.html"><i class="fas fa-wrench"></i> Configure</a>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="content-grid">
+              <div>
+                <form class="form-grid" data-enhanced id="announceForm">
+                  <div class="form-row">
+                    <div class="form-field full">
+                      <label class="label" for="announcement">Post Announcement</label>
+                      <textarea id="announcement" class="textarea" placeholder="Share an update to all users..."></textarea>
+                    </div>
+                    <div class="form-field">
+                      <label class="label" for="audience">Audience</label>
+                      <select id="audience" class="select">
+                        <option value="all">All Users</option>
+                        <option value="students">Students</option>
+                        <option value="staff">Staff</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="label" for="priority">Priority</label>
+                      <select id="priority" class="select">
+                        <option>Normal</option>
+                        <option>High</option>
+                      </select>
+                    </div>
+                    <div class="form-field full">
+                      <button class="btn primary" type="submit"><i class="fas fa-paper-plane"></i> Publish</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div>
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Entity</th>
+                      <th>Count</th>
+                      <th class="right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Users</td>
+                      <td><span class="badge" id="usersCount">—</span></td>
+                      <td>
+                        <div class="row-actions right">
+                          <a class="btn" href="./users.html">Manage</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Courses</td>
+                      <td><span class="badge" id="coursesCount">—</span></td>
+                      <td>
+                        <div class="row-actions right">
+                          <a class="btn" href="./courses.html">Manage</a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Sessions</td>
+                      <td><span class="badge" id="sessionsCount">—</span></td>
+                      <td>
+                        <div class="row-actions right">
+                          <a class="btn" href="./sessions.html">Manage</a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Learners Stats</h2>
+          </div>
+          <div class="section-body">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                  <h3>Total Learners</h3>
+                  <p id="statTotalLearners">—</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                <div class="stat-info">
+                  <h3>Active This Week</h3>
+                  <p id="statActiveWeek">—</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-plus"></i></div>
+                <div class="stat-info">
+                  <h3>New Enrollments</h3>
+                  <p id="statNewEnroll">—</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-info">
+                  <h3>Avg. Completion</h3>
+                  <p id="statAvgCompletion">—</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Recent Activity</h2>
+            <div class="inline">
+              <div class="dropdown">
+                <button class="dropdown-toggle"><i class="fas fa-filter"></i> Filter</button>
+                <div class="dropdown-menu">
+                  <button data-filter="all">All</button>
+                  <button data-filter="users">Users</button>
+                  <button data-filter="courses">Courses</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="section-body" id="activityList">
+            <!-- Filled by dashboard.js -->
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <p>&copy; 2025 PrimeTech Foundation. All rights reserved.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./js/admin.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>
