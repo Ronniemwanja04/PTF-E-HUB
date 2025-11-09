@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="/images/logo New.png" />
-  <title>Course Content Manager • PrimeTech LMS</title>
+  <title>Course Content • PrimeTech LMS</title>
   <link rel="stylesheet" href="./css/admin-base.css" />
   <link rel="stylesheet" href="./css/course-content.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
-<body>
+<body data-role="admin">
   <div class="container">
     <aside class="sidebar">
       <div class="sidebar-header">
@@ -23,14 +23,13 @@
           <li><a href="./index.html"><i class="fas fa-gauge"></i> <span>Dashboard</span></a></li>
           <li><a href="./users.html"><i class="fas fa-users"></i> <span>Users</span></a></li>
           <li class="has-sub open">
-            <a href="./courses.html"><i class="fas fa-book"></i> <span>Courses</span></a>
-            <button class="sub-toggle" aria-expanded="true" aria-label="Toggle Courses submenu"><i class="fas fa-caret-down"></i></button>
-            <div class="submenu">
-              <a href="./courses.html">Catalog</a>
-              <a href="./course-content.html" class="active">Content Manager</a>
+            <a href="#" class="sub-parent"><i class="fas fa-book"></i> <span>Courses Management</span></a>
+            <div class="submenu" style="display:block;">
+              <a href="./course-catalogue.html">Course Catalogue</a>
+              <a class="active" href="./course-content.html">Course Content</a>
             </div>
           </li>
-          <li><a href="./sessions.html"><i class="fas fa-calendar-alt"></i> <span>Sessions</span></a></li>
+          <li><a href="./sessions.html"><i class="fas fa-calendar-alt"></i> <span>Class Sessions</span></a></li>
           <li><a href="./submissions.html"><i class="fas fa-tasks"></i> <span>Submissions</span></a></li>
           <li><a href="./community.html"><i class="fas fa-comments"></i> <span>Community</span></a></li>
           <li><a href="./settings.html"><i class="fas fa-gear"></i> <span>Settings</span></a></li>
@@ -42,14 +41,13 @@
       <header class="header">
         <div class="header-left">
           <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
-          <h1>Course Content Manager</h1>
+          <h1>Course Content</h1>
         </div>
         <div class="header-right">
           <div class="search-bar">
-            <input type="text" id="ccSearch" placeholder="Search courses..." />
+            <input id="ccSearch" type="text" placeholder="Search courses..." />
             <button id="ccSearchBtn"><i class="fas fa-search"></i></button>
           </div>
-          <div class="notification-icon"><i class="fas fa-bell"></i></div>
           <div class="user-profile" tabindex="0" aria-expanded="false">
             <div class="user-avatar"><i class="fas fa-user"></i></div>
             <span class="user-name">Admin</span>
@@ -63,124 +61,170 @@
       </header>
 
       <div class="page">
+        <!-- Course picker and actions -->
         <section class="section">
           <div class="section-header">
             <h2 class="section-title">Select Course</h2>
             <div class="inline">
               <div class="dropdown">
-                <button class="dropdown-toggle" id="coursePicker"><i class="fas fa-book"></i> Pick Course</button>
-                <div class="dropdown-menu" id="courseMenu">
-                  <!-- filled by JS -->
-                </div>
+                <button class="dropdown-toggle" id="currentCourseLabel"><i class="fa fa-book"></i> Choose...</button>
+                <div class="dropdown-menu" id="courseMenu"></div>
               </div>
+              <button class="btn" id="exportJSON"><i class="fa fa-download"></i> Export JSON</button>
             </div>
           </div>
           <div class="section-body">
-            <div class="meta-bar">
-              <span id="currentCourseLabel" class="badge">No course selected</span>
-              <span class="right">
-                <button class="btn" id="exportJSON"><i class="fas fa-file-export"></i> Export JSON</button>
-              </span>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2 class="section-title">Course Metadata</h2>
-          </div>
-          <div class="section-body">
-            <form class="form-grid" id="metaForm" data-enhanced>
+            <form class="form-grid" data-enhanced id="metaForm">
               <div class="form-row">
                 <div class="form-field">
                   <label class="label" for="metaTitle">Title</label>
-                  <input class="input" id="metaTitle" required />
+                  <input id="metaTitle" class="input" type="text" />
                 </div>
                 <div class="form-field">
                   <label class="label" for="metaCategory">Category</label>
-                  <select class="select" id="metaCategory">
+                  <select id="metaCategory" class="select">
                     <option>Web Development</option>
                     <option>Data Science</option>
-                    <option>Graphic Design</option>
+                    <option>UI/UX</option>
+                    <option>Cybersecurity</option>
                   </select>
                 </div>
                 <div class="form-field">
                   <label class="label" for="metaDuration">Duration (weeks)</label>
-                  <input class="input" id="metaDuration" type="number" min="1" />
+                  <input id="metaDuration" class="input" type="number" min="0" />
+                </div>
+                <div class="form-field">
+                  <label class="label" for="metaStudyMode">Study Mode</label>
+                  <select id="metaStudyMode" class="select">
+                    <option>Online</option>
+                    <option>In-person</option>
+                    <option>Hybrid</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="label" for="metaPacing">Pacing</label>
+                  <select id="metaPacing" class="select">
+                    <option>Self-paced</option>
+                    <option>Instructor-led</option>
+                  </select>
                 </div>
                 <div class="form-field full">
-                  <label class="label" for="metaDesc">Course Description</label>
-                  <textarea class="textarea" id="metaDesc"></textarea>
+                  <label class="label" for="metaDesc">Description</label>
+                  <textarea id="metaDesc" class="textarea"></textarea>
+                </div>
+                <div class="form-field full">
+                  <label class="label" for="metaOverview">Overview (short lead)</label>
+                  <textarea id="metaOverview" class="textarea"></textarea>
                 </div>
                 <div class="form-field">
                   <label class="label" for="instName">Instructor Name</label>
-                  <input class="input" id="instName" />
+                  <input id="instName" class="input" type="text" />
                 </div>
                 <div class="form-field">
                   <label class="label" for="instEmail">Instructor Email</label>
-                  <input class="input" id="instEmail" type="email" />
+                  <input id="instEmail" class="input" type="email" />
+                </div>
+                <div class="form-field">
+                  <label class="label" for="instPhone">Instructor Phone</label>
+                  <input id="instPhone" class="input" type="text" />
                 </div>
                 <div class="form-field full">
-                  <button class="btn primary" type="submit"><i class="fas fa-save"></i> Save Metadata</button>
+                  <label class="label" for="instAbout">Instructor About</label>
+                  <textarea id="instAbout" class="textarea"></textarea>
+                </div>
+                <div class="form-field full">
+                  <button class="btn primary" type="submit"><i class="fa fa-save"></i> Save Metadata</button>
                 </div>
               </div>
             </form>
           </div>
         </section>
 
+        <!-- Modules and content management -->
         <section class="section">
           <div class="section-header">
-            <h2 class="section-title">Modules & Sections</h2>
+            <h2 class="section-title">Modules</h2>
             <div class="inline">
-              <button class="btn" id="addModule"><i class="fas fa-plus"></i> Add Module</button>
+              <button class="btn" id="addModule"><i class="fa fa-plus"></i> Add Module</button>
             </div>
           </div>
           <div class="section-body">
-            <div id="modulesList" class="modules-list"></div>
+            <div id="modulesList" class="modules"></div>
           </div>
         </section>
 
+        <!-- Syllabus details management (Objectives, Concepts, Tools, Resources) -->
         <section class="section">
           <div class="section-header">
-            <h2 class="section-title">Notes & Links</h2>
-            </div>
+            <h2 class="section-title">Syllabus Details</h2>
+          </div>
           <div class="section-body">
-            <form class="form-grid" id="notesForm" data-enhanced>
-              <div class="form-row">
-                <div class="form-field full">
-                  <label class="label" for="notesText">Notes (HTML allowed)</label>
-                  <textarea class="textarea" id="notesText" placeholder="<p>Key points...</p>"></textarea>
-                </div>
-                <div class="form-field full">
-                  <label class="label" for="linksText">Useful Links (one per line)</label>
-                  <textarea class="textarea" id="linksText" placeholder="https://...\nhttps://..."></textarea>
-                </div>
-                <div class="form-field full">
-                  <button class="btn primary" type="submit"><i class="fas fa-save"></i> Save Notes & Links</button>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label class="label">Learning Objectives</label>
+                <div class="rte" data-rte-container data-syllabus-obj>
+                  <div class="rte-toolbar">
+                    <button type="button" class="action-btn" data-cmd="bold"><i class="fa fa-bold"></i></button>
+                    <button type="button" class="action-btn" data-cmd="italic"><i class="fa fa-italic"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertUnorderedList"><i class="fa fa-list-ul"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertOrderedList"><i class="fa fa-list-ol"></i></button>
+                    <button type="button" class="action-btn" data-cmd="link"><i class="fa fa-link"></i></button>
+                  </div>
+                  <div class="rte-editable" data-rte-editable contenteditable="true"></div>
                 </div>
               </div>
-            </form>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2 class="section-title">Assignments</h2>
-            <div class="inline">
-              <button class="btn" id="addAssignment"><i class="fas fa-plus"></i> Add Assignment</button>
+              <div class="form-field full">
+                <label class="label">Core Concepts</label>
+                <div class="rte" data-rte-container data-syllabus-core>
+                  <div class="rte-toolbar">
+                    <button type="button" class="action-btn" data-cmd="bold"><i class="fa fa-bold"></i></button>
+                    <button type="button" class="action-btn" data-cmd="italic"><i class="fa fa-italic"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertUnorderedList"><i class="fa fa-list-ul"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertOrderedList"><i class="fa fa-list-ol"></i></button>
+                    <button type="button" class="action-btn" data-cmd="link"><i class="fa fa-link"></i></button>
+                  </div>
+                  <div class="rte-editable" data-rte-editable contenteditable="true"></div>
+                </div>
+              </div>
+              <div class="form-field full">
+                <label class="label">Tools</label>
+                <div class="rte" data-rte-container data-syllabus-tools>
+                  <div class="rte-toolbar">
+                    <button type="button" class="action-btn" data-cmd="bold"><i class="fa fa-bold"></i></button>
+                    <button type="button" class="action-btn" data-cmd="italic"><i class="fa fa-italic"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertUnorderedList"><i class="fa fa-list-ul"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertOrderedList"><i class="fa fa-list-ol"></i></button>
+                    <button type="button" class="action-btn" data-cmd="link"><i class="fa fa-link"></i></button>
+                  </div>
+                  <div class="rte-editable" data-rte-editable contenteditable="true"></div>
+                </div>
+              </div>
+              <div class="form-field full">
+                <label class="label">Resources</label>
+                <div class="rte" data-rte-container data-syllabus-res>
+                  <div class="rte-toolbar">
+                    <button type="button" class="action-btn" data-cmd="bold"><i class="fa fa-bold"></i></button>
+                    <button type="button" class="action-btn" data-cmd="italic"><i class="fa fa-italic"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertUnorderedList"><i class="fa fa-list-ul"></i></button>
+                    <button type="button" class="action-btn" data-cmd="insertOrderedList"><i class="fa fa-list-ol"></i></button>
+                    <button type="button" class="action-btn" data-cmd="link"><i class="fa fa-link"></i></button>
+                  </div>
+                  <div class="rte-editable" data-rte-editable contenteditable="true"></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="section-body">
-            <div id="assignmentsList" class="assignments-list"></div>
-          </div>
         </section>
 
+        <!-- JSON Preview -->
         <section class="section">
           <div class="section-header">
-            <h2 class="section-title">Preview JSON</h2>
+            <h2 class="section-title">Preview</h2>
           </div>
           <div class="section-body">
-            <pre id="jsonPreview" class="json-preview" aria-live="polite">{}</pre>
+            <div class="table-responsive">
+              <pre id="jsonPreview" class="json-preview"></pre>
+            </div>
           </div>
         </section>
       </div>
@@ -191,7 +235,6 @@
     </main>
   </div>
 
-  <script src="./js/admin.js"></script>
-  <script src="./js/course-content.js"></script>
+  <script src="./js/course.js"></script>
 </body>
 </html>

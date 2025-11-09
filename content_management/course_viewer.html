@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/images/logo New.png">
+    <title>Course Viewer - PrimeTech Foundation LMS</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="course_viewer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar with Course Navigation -->
+        <aside class="sidebar course-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="/images/logo New.png" alt="PrimeTech Foundation Logo">
+                    <span>PrimeTech LMS</span>
+                </div>
+            </div>
+            
+            <!-- Course Progress Overview -->
+            <div class="course-progress-overview">
+                <h3 id="courseTitle">Web Development</h3>
+                <div class="syllabus">
+                    <a href="syllabus_new.html"><i class="fas fa-book"></i> Course Syllabus</a>
+                </div>
+                <div class="overall-progress">
+                    <div class="progress-text">Overall Progress</div>
+                    <div class="progress-percent">25%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+            </div>
+            <!-- Course Navigation -->
+            <nav class="course-navigation">
+                <div class="modules-list" id="modulesList">
+                    <!-- Modules will be dynamically loaded here -->
+                </div>
+            </nav>
+        </aside>
+        <div class="sidebar-overlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content course-main">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search course...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="user-name">Ian Githinji</span>
+                        <i class="fas fa-caret-down"></i>
+                        <div class="user-dropdown">
+                            <a href="/html/Index.html"><i class="fas fa-th-large"></i> Dashboard</a>
+                            <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Course Content Area -->
+            <div class="course-content">
+                <div class="content-header">
+                    <h1 id="contentTitle">Welcome to Web Development</h1>
+                </div>
+
+                <!-- Dynamic Content Container -->
+                <div class="content-container" id="contentContainer">
+                    <!-- Content will be dynamically loaded here based on section type -->
+                    <div class="welcome-message">
+                        <p>Select a section from the sidebar to start learning.</p>
+                    </div>
+                    <div class="course-overview">
+                        <h2>Course Overview</h2>
+                        <p>This course will guide you through the fundamentals of web development, 
+                            including HTML, CSS, and JavaScript. You'll learn how to build responsive and interactive websites from scratch.</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons - Now at the bottom -->
+                <div class="content-navigation">
+                    <button class="btn-prev" id="btnPrev">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    
+                    <!-- Mark Complete button - Only shown for last section of module -->
+                    <button class="btn-mark-complete" id="btnMarkComplete" style="display: none;">
+                        Mark Module Complete <i class="fas fa-check"></i>
+                    </button>
+                    
+                    <button class="btn-next" id="btnNext">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Completion Feedback Modal -->
+    <div class="completion-modal" id="completionModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Module Completed!</h3>
+            <p>Congratulations! You've completed this module.</p>
+            <button class="btn-confirm" id="btnConfirm">Continue Learning</button>
+        </div>
+    </div>
+
+    <script src="course_viewer.js"></script>
+</body>
+</html>

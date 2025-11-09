@@ -1,8 +1,10 @@
 (function(){
   var data = [
-    { id:1, name:'Ian Githinji', email:'ian@example.com', role:'admin', status:'active' },
-    { id:2, name:'Sarah Johnson', email:'sarah@example.com', role:'staff', status:'active' },
-    { id:3, name:'Michael Kimani', email:'michael@example.com', role:'student', status:'inactive' }
+    { id:1, name:'Ian Githinji', email:'ian@example.com', gender:'male', EnrolledDate:'2025-01-15', EnrolledCourses:['None'], role:'admin', status:'active' },
+    { id:2, name:'Sarah Johnson', email:'sarah@example.com', gender:'female', EnrolledDate:'2025-02-20', EnrolledCourses:['None'], role:'staff', status:'active' },
+    { id:3, name:'Michael Kimani', email:'michael@example.com', gender:'male', EnrolledDate:'2025-03-10', EnrolledCourses:['Web Dev', 'Data Science'], role:'student', status:'inactive' },
+    { id:4, name:'Aisha Mwangi', email:'aisha@example.com', gender:'female', EnrolledDate:'2026-04-05', EnrolledCourses:['None'], role:'student', status:'inactive' },
+    { id:5, name:'David Otieno', email:'david@example.com', gender:'male', EnrolledDate:'2027-05-01', EnrolledCourses:['None'], role:'student', status:'inactive' }
   ];
 
   // Simple payments store using localStorage per user (by email)
@@ -23,6 +25,9 @@
       return '<tr>'
         + '<td>'+u.name+'</td>'
         + '<td>'+u.email+'</td>'
+        + '<td><span class="'+(u.gender==='male'?'gender-male':'gender-female')+'">'+u.gender+'</span></td>'
+        + '<td>'+u.EnrolledDate+'</td>'
+        + '<td>'+u.EnrolledCourses+'</td>'
         + '<td>'+u.role+'</td>'
         + '<td><span class="'+(u.status==='active'?'status-active':'status-inactive')+'">'+u.status+'</span></td>'
         + '<td class="right">'

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/images/logo New.png">
+    <title>Web Development Syllabus - PrimeTech Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="syllabus.css">
+</head>
+<body>
+    <input type="checkbox" id="nav-toggle" aria-hidden="true" />
+    <!-- Header Navbar  -->
+    <header class="header">
+        <div class="header-left">
+            <label class="menu-toggle" for="nav-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </label>
+            <div class="breadcrumb">
+                <span>Web Development</span>
+                <i class="fas fa-chevron-right"></i>
+                <span>Syllabus</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Search syllabus...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="notification-icon"><i class="fas fa-bell"></i></div>
+            <div class="user-profile">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <span class="user-name">Student</span>
+                <i class="fas fa-caret-down"></i>
+                <div class="user-dropdown">
+                    <a href="/html/profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+                    <a href="/html/Index.html"><i class="fas fa-th-large"></i> Dashboard</a>
+                    <a href="#logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="/images/logo New.png" alt="PrimeTech Logo">
+            <h3>Web Development</h3>
+        </div>
+        
+        <div class="progress-container">
+            <div>Course Progress: 25%</div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div> 
+        <ul class="nav-menu">
+            <li class="active"><a href="course_viewer.html"><i class="fas fa-home"></i> Continue learning</a></li>
+            <li><a href="#overview"><i class="fas fa-info-circle"></i> Course Overview</a></li>
+            <li><a href="#objectives"><i class="fas fa-bullseye"></i> Learning Objectives</a></li>
+            <li><a href="#instructors"><i class="fas fa-user-tie"></i> Instructors</a></li>
+            <li><a href="#modules"><i class="fas fa-list"></i> Modules</a></li>
+        </ul>
+    </aside>
+
+    <label class="backdrop" for="nav-toggle" aria-hidden="true"></label>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="course-header">
+            <h1>Web Development Fundamentals</h1>
+            <div style="margin:6px 0 12px;">
+                <span class="course-category">Category: Web Development</span>
+            </div>
+            <p class="lead">Learn to build modern, responsive websites with HTML, CSS, and JavaScript.</p>
+            <div class="course-meta">
+                <span><i class="far fa-clock"></i> 8 Weeks</span>
+                <span><i class="fas fa-signal"></i> Online</span>
+                <span><i class="fas fa-user-clock"></i> Self-paced</span>
+                <span><i class="fas fa-layer-group"></i> 4 Modules</span>
+                <span><i class="fas fa-tasks"></i> 15 Lessons</span>
+                <span><i class="fas fa-star"></i> 4.8 (120 reviews)</span>
+            </div>
+            <div class="action-buttons">
+                <a href="course_viewer.html" class="btn">See Course Materials</a>
+                <a href="#" class="btn btn-outline">Download Syllabus</a>
+            </div>
+        </header>
+
+        <!-- Course Details (read-only form for clarity) -->
+        <section id="course-details" class="section">
+            <h2>Course Details</h2>
+            <form class="readable-form" onsubmit="return false;">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Course Title</label>
+                        <input type="text" value="Web Development Fundamentals" readonly>
+                    </div>
+                    <div class="form-field">
+                        <label>Category</label>
+                        <input type="text" value="Web Development" readonly>
+                    </div>
+                    <div class="form-field">
+                        <label>Duration (Weeks)</label>
+                        <input type="text" value="8" readonly>
+                    </div>
+                    <div class="form-field">
+                        <label>Study Mode</label>
+                        <input type="text" value="Online, Self-paced" readonly>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Course Overview -->
+        <section id="overview" class="section">
+            <h2>Course Overview</h2>
+            <p class="lead">This course teaches the fundamentals of web development, covering semantic HTML, modern CSS, and interactive JavaScript. By the end, you'll build and deploy a portfolio-ready project.</p>
+        </section>
+
+        <!-- Learning Objectives -->
+        <section id="objectives" class="section">
+            <h2>Learning Objectives</h2>
+            <ul class="simple-list">
+                <li>Create accessible, semantic HTML structures</li>
+                <li>Style responsive layouts with Flexbox and Grid</li>
+                <li>Add interactivity with modern JavaScript</li>
+                <li>Consume APIs and manage client-side data</li>
+                <li>Deploy a production-ready website</li>
+            </ul>
+        </section>
+
+        <!-- Instructor (read-only form) -->
+        <section id="instructors" class="section">
+            <h2>Instructor</h2>
+            <form class="readable-form" onsubmit="return false;">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Name</label>
+                        <input type="text" value="Alex N." readonly>
+                    </div>
+                    <div class="form-field">
+                        <label>Email</label>
+                        <input type="text" value="alex.n@example.com" readonly>
+                    </div>
+                    <div class="form-field">
+                        <label>Phone</label>
+                        <input type="text" value="+1 (555) 123-4567" readonly>
+                    </div>
+                    <div class="form-field" style="grid-column: 1 / -1;">
+                        <label>About</label>
+                        <textarea readonly>Frontend Engineer with a focus on responsive design, CSS architecture, and modern JavaScript best practices.</textarea>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Core Concepts -->
+        <section id="core-concepts" class="section">
+            <h2>Core Concepts</h2>
+            <ul class="simple-list">
+                <li>Semantic HTML and accessibility</li>
+                <li>CSS layout: Flexbox and Grid</li>
+                <li>Responsive design fundamentals</li>
+                <li>JavaScript syntax and DOM manipulation</li>
+                <li>Events, state, and basic component patterns</li>
+                <li>Working with REST APIs and JSON</li>
+                <li>Version control with Git</li>
+            </ul>
+        </section>
+
+        <!-- Tools and Resources -->
+        <section id="tools-resources" class="section">
+            <h2>Course Tools and Resources</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+                <div>
+                    <h3 style="margin-bottom:8px;">Tools</h3>
+                    <ul class="simple-list">
+                        <li>VS Code</li>
+                        <li>Git & GitHub</li>
+                        <li>Chrome DevTools</li>
+                        <li>Node.js (for local tooling)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom:8px;">Resources</h3>
+                    <ul class="simple-list">
+                        <li>MDN Web Docs</li>
+                        <li>CSS-Tricks</li>
+                        <li>JavaScript.info</li>
+                        <li>W3C Accessibility Guidelines (WCAG)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="modules" class="modules-section">
+            <h2>Course Modules</h2>
+            
+            <details class="module" open>
+                <summary class="module-header">
+                    <span>Module 1: HTML Basics</span>
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <div class="module-content">
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>1.1 Introduction to HTML</span>
+                        </div>
+                        <span class="lesson-duration">45 min</span>
+                    </div>
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>1.2 HTML Elements and Attributes</span>
+                        </div>
+                        <span class="lesson-duration">1 hour</span>
+                    </div>
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>1.3 Forms and Inputs</span>
+                        </div>
+                        <span class="lesson-duration">1.5 hours</span>
+                    </div>
+                </div>
+            </details>
+            
+            <details class="module">
+                <summary class="module-header">
+                    <span>Module 2: CSS Styling</span>
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <div class="module-content">
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>2.1 CSS Basics</span>
+                        </div>
+                        <span class="lesson-duration">45 min</span>
+                    </div>
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>2.2 Layout with Flexbox</span>
+                        </div>
+                        <span class="lesson-duration">1.5 hours</span>
+                    </div>
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>2.3 Responsive Design</span>
+                        </div>
+                        <span class="lesson-duration">1 hour</span>
+                    </div>
+                </div>
+            </details>
+            
+            <details class="module">
+                <summary class="module-header">
+                    <span>Module 3: JavaScript Basics</span>
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <div class="module-content">
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>3.1 Introduction to JavaScript</span>
+                        </div>
+                        <span class="lesson-duration">1 hour</span>
+                    </div>
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>3.2 DOM Manipulation</span>
+                        </div>
+                        <span class="lesson-duration">1.5 hours</span>
+                    </div>
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>3.3 Events and Listeners</span>
+                        </div>
+                        <span class="lesson-duration">1 hour</span>
+                    </div>
+                </div>
+            </details>
+            
+            <details class="module">
+                <summary class="module-header">
+                    <span>Module 4: Project</span>
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <div class="module-content">
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>4.1 Building a Portfolio Website</span>
+                        </div>
+                        <span class="lesson-duration">3 hours</span>
+                    </div>
+                    <div class="lesson">
+                        <div class="lesson-title">
+                            <i class="far fa-play-circle"></i>
+                            <span>4.2 Deployment</span>
+                        </div>
+                        <span class="lesson-duration">1 hour</span>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Assignments and Quizzes -->
+        <section id="assessments" class="section">
+            <h2>Assignments and Quizzes</h2>
+            <ul class="simple-list">
+                <li>Module 2 Web Dev Assignment</li>
+                <li>Module 3 Web Dev Quiz</li>
+            </ul>
+        </section>
+        
+        <footer style="margin-top: 50px; text-align: center; color: #666; padding: 20px 0;">
+            <p>&copy; 2025 PrimeTech Foundation. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script>
+        // Handle module toggling
+        document.querySelectorAll('.module-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const module = header.parentElement;
+                module.classList.toggle('open');
+            });
+        });
+
+        // Close sidebar when clicking on backdrop
+        document.querySelector('.backdrop').addEventListener('click', function() {
+            document.getElementById('nav-toggle').checked = false;
+        });
+    </script>
+</body>
+</html>

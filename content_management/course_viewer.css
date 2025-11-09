@@ -1,0 +1,475 @@
+/* Course Viewer Specific Styles */
+.course-sidebar {
+    width: 320px;
+}
+
+.course-main {
+    margin-left: 320px;
+}
+
+/* Course Progress Overview */
+.course-progress-overview {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.course-progress-overview h3 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.syllabus {
+    margin-bottom: 1rem;
+}
+
+.syllabus a {
+    color: var(--primary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.syllabus a:hover {
+    text-decoration: none;
+}
+
+.overall-progress {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.progress-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.progress-percent {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Course Navigation */
+.course-navigation {
+    padding: 1rem 0;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.module {
+    margin-bottom: 0.5rem;
+}
+
+.module-header {
+    padding: 0.8rem 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.3s;
+}
+
+.module-header:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.module-header.locked {
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+}
+
+.module-header.locked:hover {
+    background: transparent;
+}
+
+.module-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.module-checkmark {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.module-checkmark.locked {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.module-sections {
+    background: rgba(0, 0, 0, 0.2);
+    display: none;
+}
+
+.module-sections.expanded {
+    display: block;
+}
+
+.section-item {
+    padding: 0.7rem 1.5rem 0.7rem 2.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.section-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-left-color: var(--accent);
+}
+
+.section-item.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: var(--accent);
+    color: white;
+}
+
+.section-item.locked {
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+}
+
+.section-item.locked:hover {
+    background: transparent;
+    border-left-color: transparent;
+}
+
+.section-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.section-checkmark {
+    color: var(--accent);
+    width: 16px;
+    text-align: center;
+}
+
+.section-checkmark.incomplete {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.section-duration {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Course Content */
+.course-content {
+    padding: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px);
+}
+
+.content-header {
+    margin-bottom: 2rem;
+}
+
+.content-header h1 {
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+/* Content Navigation - Bottom */
+.content-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-300);
+}
+
+.btn-prev, .btn-next, .btn-mark-complete {
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-prev, .btn-next {
+    background: var(--gray-200);
+    color: var(--gray-700);
+}
+
+.btn-prev:hover, .btn-next:hover {
+    background: var(--gray-300);
+}
+
+.btn-prev:disabled, .btn-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-prev:disabled:hover, .btn-next:disabled:hover {
+    background: var(--gray-200);
+}
+
+.btn-mark-complete {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-mark-complete:hover {
+    background: #d97c0f;
+}
+
+.btn-mark-complete.completed {
+    background: #28a745;
+}
+
+/* Content Container */
+.content-container {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    flex-grow: 1;
+    margin-bottom: 2rem;
+}
+
+.welcome-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--gray-600);
+}
+
+.course-overview {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gray-300);
+}
+
+.course-overview h2 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Content Types */
+.text-content {
+    line-height: 1.8;
+}
+
+.text-content h2, .text-content h3 {
+    color: var(--primary);
+    margin: 1.5rem 0 1rem 0;
+}
+
+.text-content p {
+    margin-bottom: 1rem;
+}
+
+.text-content ul, .text-content ol {
+    margin: 1rem 0;
+    padding-left: 2rem;
+}
+
+.text-content li {
+    margin-bottom: 0.5rem;
+}
+
+.video-content {
+    text-align: center;
+}
+
+.video-placeholder {
+    background: var(--gray-200);
+    border-radius: 8px;
+    padding: 3rem;
+    margin: 2rem 0;
+}
+
+.quiz-content, .assignment-content {
+    max-width: 600px;
+}
+
+.quiz-question {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray-300);
+}
+
+.quiz-question:last-child {
+    border-bottom: none;
+}
+
+.quiz-options {
+    margin: 1rem 0;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--gray-100);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.quiz-option:hover {
+    background: var(--gray-200);
+}
+
+.quiz-option input[type="radio"] {
+    margin: 0;
+}
+
+.assignment-instructions {
+    background: var(--gray-100);
+    padding: 1.5rem;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+}
+
+.submission-area {
+    border: 2px dashed var(--gray-300);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+/* Completion Modal */
+.completion-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.completion-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: #28a745;
+    margin-bottom: 1rem;
+}
+
+.modal-content h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.modal-content p {
+    color: var(--gray-600);
+    margin-bottom: 1.5rem;
+}
+
+.btn-confirm {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-confirm:hover {
+    background: #d97c0f;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .course-sidebar {
+        width: 85vw;
+        max-width: 300px;
+        transform: translateX(-100%);
+    }
+    
+    .course-sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .course-main {
+        margin-left: 0;
+    }
+    
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .course-content {
+        padding: 1rem;
+        min-height: calc(100vh - 60px);
+    }
+    
+    .content-container {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .content-navigation {
+        padding-top: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-navigation {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+    
+    .btn-prev, .btn-next, .btn-mark-complete {
+        flex: 1;
+        justify-content: center;
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+    
+    .module-header, .section-item {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .section-item {
+        padding-left: 1.5rem;
+    }
+    
+    .modal-content {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+}

@@ -56,13 +56,14 @@
 
   function initSidebarSubmenus(){
     qsa('.sidebar-menu li.has-sub').forEach(function(li){
-      var toggle = li.querySelector('.sub-toggle');
-      if (toggle){
-        toggle.setAttribute('aria-expanded', li.classList.contains('open') ? 'true' : 'false');
-        toggle.addEventListener('click', function(e){
+      var parentLink = li.querySelector('a.sub-parent');
+      if (parentLink){
+        parentLink.addEventListener('click', function(e){
           e.preventDefault(); e.stopPropagation();
-          li.classList.toggle('open');
-          toggle.setAttribute('aria-expanded', li.classList.contains('open') ? 'true' : 'false');
+          var isOpen = li.classList.contains('open');
+          // close others (optional behavior similar to W3Schools sidebar)
+          qsa('.sidebar-menu li.has-sub.open').forEach(function(other){ if (other!==li) other.classList.remove('open'); });
+          li.classList.toggle('open', !isOpen);
         });
       }
     });
